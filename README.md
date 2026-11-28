@@ -1,61 +1,35 @@
 ## Como Compilar e Executar
 
 ### Pré-requisitos
-- **Java Development Kit (JDK)** *(verifique a versão exata definida no `pom.xml`, ex.: JDK 17+)*
-- **Apache Maven** (3.6 ou superior)
-- **Git** (opcional, para clonar o repositório)
+- **Java Development Kit (JDK)** instalado e configurado no PATH
+- **SQLite** instalado
 
-Confirme se as ferramentas estão disponíveis no terminal:
+### Via Terminal
 
-```bash
-java -version
-mvn -version
-```
+Abra o terminal na pasta raiz do projeto (`Consultorio-main`) e execute:
 
----
-
-### 1. Obter o código-fonte
+1. **Compilar o código:**
 
 ```bash
-git clone https://github.com/RianSete/Consultorio.git
-cd Consultorio
+javac -d out -sourcepath src/main/java src/main/java/br/edu/consultorio/Main.java
 ```
 
-*(Caso tenha baixado o `.zip`, extraia-o e navegue até a pasta raiz onde está o arquivo `pom.xml`.)*
+2. **Executar o `Main.java`:**
 
----
-
-### 2. Compilar o projeto
-
-Na raiz do projeto, execute o comando abaixo para baixar as dependências declaradas no `pom.xml` e compilar o código:
-
+* **Windows (PowerShell ou CMD):**
 ```bash
-mvn clean compile
+java -cp "out;src/main/resources" br.edu.consultorio.Main
 ```
 
-Para gerar também o pacote `.jar` no diretório `target/`:
-
+* **Linux / macOS:**
 ```bash
-mvn clean package
+java -cp "out:src/main/resources" br.edu.consultorio.Main
 ```
 
----
+### Via IDE (IntelliJ IDEA, Eclipse ou VS Code)
 
-### 3. Executar a aplicação
+1. Abra a pasta raiz do projeto na sua IDE.
+2. Navegue até `src/main/java/br/edu/consultorio/Main.java`.
+3. Execute o método `main` (botão **Run**).
 
-#### Via linha de comando (Maven)
-
-```bash
-mvn exec:java "-Dexec.mainClass=br.edu.consultorio.Main"
-```
-
-#### Via IDE (IntelliJ IDEA, Eclipse ou VS Code)
-1. Importe o diretório como um **Projeto Maven** (a partir do arquivo `pom.xml`).
-2. Aguarde o Maven resolver e baixar as dependências automaticamente.
-3. Abra `src/main/java/br/edu/consultorio/Main.java` e execute o método `main`.
-
----
-
-### Banco de Dados
-
-O projeto utiliza **SQLite**, com o arquivo `consultorio.db` na raiz e o script de estrutura em `src/main/resources/schema.sql`. Execute sempre os comandos a partir da pasta raiz do projeto para que a aplicação localize o banco corretamente.
+> **Observação:** execute sempre a partir da pasta raiz do projeto para que o programa localize corretamente o banco de dados `consultorio.db`.
