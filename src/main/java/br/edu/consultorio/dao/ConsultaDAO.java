@@ -4,6 +4,7 @@ import br.edu.consultorio.database.ConexaoSQLite;
 import br.edu.consultorio.model.Consulta;
 import br.edu.consultorio.model.Medico;
 import br.edu.consultorio.model.Paciente;
+import br.edu.consultorio.model.Pagamento;
 import br.edu.consultorio.model.enums.StatusConsulta;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -94,6 +95,50 @@ public class ConsultaDAO {
         return consultas;
     }
 
+    public List<Consulta> listarPorPaciente(int idPaciente) throws SQLException {
+        String sql = """
+            SELECT id, id_paciente, id_medico, data_consulta, horario, status
+            FROM consultas
+            WHERE id_paciente = ?
+            ORDER BY data_consulta, horario
+            """;
+        List<Consulta> consultas = new ArrayList<>();
+
+        try (Connection conn = ConexaoSQLite.conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idPaciente);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    consultas.add(mapearConsulta(rs));
+                }
+            }
+        }
+        return consultas;
+    }
+
+    public List<Consulta> listarPorMedico(int idMedico) throws SQLException {
+        String sql = """
+            SELECT id, id_paciente, id_medico, data_consulta, horario, status
+            FROM consultas
+            WHERE id_medico = ?
+            ORDER BY data_consulta, horario
+            """;
+        List<Consulta> consultas = new ArrayList<>();
+
+        try (Connection conn = ConexaoSQLite.conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idMedico);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    consultas.add(mapearConsulta(rs));
+                }
+            }
+        }
+        return consultas;
+    }
+
     public boolean atualizar(Consulta consulta) throws SQLException {
         String sql = """
             UPDATE consultas
@@ -116,6 +161,12 @@ public class ConsultaDAO {
     }
 
     public boolean remover(int id) throws SQLException {
+        PagamentoDAO pagamentoDAO = new PagamentoDAO();
+        Pagamento pagamentoVinculado = pagamentoDAO.buscarPorConsultaId(id);
+        if (pagamentoVinculado != null) {
+            pagamentoDAO.remover(pagamentoVinculado.getId());
+        }
+
         String sql = "DELETE FROM consultas WHERE id = ?";
 
         try (Connection conn = ConexaoSQLite.conectar();
@@ -123,6 +174,20 @@ public class ConsultaDAO {
 
             stmt.setInt(1, id);
             return stmt.executeUpdate() > 0;
+        }
+    }
+
+    public void removerPorPaciente(int idPaciente) throws SQLException {
+        List<Consulta> consultas = listarPorPaciente(idPaciente);
+        for (Consulta c : consultas) {
+            remover(c.getId());
+        }
+    }
+
+    public void removerPorMedico(int idMedico) throws SQLException {
+        List<Consulta> consultas = listarPorMedico(idMedico);
+        for (Consulta c : consultas) {
+            remover(c.getId());
         }
     }
 

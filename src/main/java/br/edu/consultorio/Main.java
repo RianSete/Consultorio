@@ -31,7 +31,6 @@ public class Main {
         try (Scanner scanner = new Scanner(System.in)) {
             Pessoa usuarioLogado = null;
 
-            // 1. Pré-login: permite login (incluindo admin/admin) ou cadastro inicial de paciente
             while (usuarioLogado == null) {
                 System.out.println("\n=== ACESSO AO CONSULTÓRIO ===");
                 System.out.println("1 - Fazer login");
@@ -60,10 +59,7 @@ public class Main {
                     }
                     default -> System.out.println("Opção inválida.");
                 }
-            }
-
-            // Saudação conforme o tipo de Pessoa autenticado
-            if (usuarioLogado instanceof Admin admin) {
+            }if (usuarioLogado instanceof Admin admin) {
                 System.out.printf("%nBem-vindo(a), %s!%n", admin.getNome());
             } else if (usuarioLogado instanceof Medico medico) {
                 System.out.printf("%nBem-vindo(a), Dr(a). %s! (Especialidade: %s)%n",
@@ -74,7 +70,6 @@ public class Main {
                 System.out.printf("%nBem-vindo(a), %s!%n", usuarioLogado.getNome());
             }
 
-            // 2. Menu principal pós-login de acordo com o perfil
             boolean rodando = true;
             while (rodando) {
                 System.out.println("\n=== MENU PRINCIPAL ===");
@@ -82,14 +77,15 @@ public class Main {
                 if (usuarioLogado instanceof Admin) {
                     System.out.println("1 - Agendar consulta");
                     System.out.println("2 - Listar consultas");
-                    System.out.println("3 - Cadastrar paciente");
-                    System.out.println("4 - Cadastrar médico");
-                    System.out.println("5 - Listar pacientes e médicos");
-                    System.out.println("6 - Registrar pagamento de consulta");
-                    System.out.println("7 - Atualizar paciente");
-                    System.out.println("8 - Remover paciente");
-                    System.out.println("9 - Atualizar médico");
-                    System.out.println("10 - Remover médico");
+                    System.out.println("3 - Remover consulta");
+                    System.out.println("4 - Cadastrar paciente");
+                    System.out.println("5 - Cadastrar médico");
+                    System.out.println("6 - Listar pacientes e médicos");
+                    System.out.println("7 - Registrar pagamento de consulta");
+                    System.out.println("8 - Atualizar paciente");
+                    System.out.println("9 - Remover paciente");
+                    System.out.println("10 - Atualizar médico");
+                    System.out.println("11 - Remover médico");
                     System.out.println("0 - Sair");
                     System.out.print("Escolha uma opção: ");
 
@@ -98,14 +94,15 @@ public class Main {
                     switch (opcao) {
                         case "1" -> agendarConsulta(scanner, pacienteDAO, medicoDAO, consultaDAO);
                         case "2" -> listarConsultas(consultaDAO);
-                        case "3" -> cadastrarPaciente(scanner, pacienteDAO);
-                        case "4" -> cadastrarMedico(scanner, medicoDAO);
-                        case "5" -> listarPessoas(pacienteDAO, medicoDAO);
-                        case "6" -> registrarPagamento(scanner, consultaDAO, pagamentoDAO);
-                        case "7" -> atualizarPaciente(scanner, pacienteDAO);
-                        case "8" -> removerPaciente(scanner, pacienteDAO);
-                        case "9" -> atualizarMedico(scanner, medicoDAO);
-                        case "10" -> removerMedico(scanner, medicoDAO);
+                        case "3" -> removerConsulta(scanner, consultaDAO);
+                        case "4" -> cadastrarPaciente(scanner, pacienteDAO);
+                        case "5" -> cadastrarMedico(scanner, medicoDAO);
+                        case "6" -> listarPessoas(pacienteDAO, medicoDAO);
+                        case "7" -> registrarPagamento(scanner, consultaDAO, pagamentoDAO);
+                        case "8" -> atualizarPaciente(scanner, pacienteDAO);
+                        case "9" -> removerPaciente(scanner, pacienteDAO, consultaDAO);
+                        case "10" -> atualizarMedico(scanner, medicoDAO);
+                        case "11" -> removerMedico(scanner, medicoDAO, consultaDAO);
                         case "0" -> {
                             rodando = false;
                             System.out.println("Saindo... Até logo!");
@@ -116,9 +113,10 @@ public class Main {
                 } else if (usuarioLogado instanceof Medico medicoLogado) {
                     System.out.println("1 - Agendar consulta");
                     System.out.println("2 - Listar consultas");
-                    System.out.println("3 - Cadastrar paciente");
-                    System.out.println("4 - Listar pacientes e médicos");
-                    System.out.println("5 - Registrar pagamento de consulta");
+                    System.out.println("3 - Remover consulta");
+                    System.out.println("4 - Cadastrar paciente");
+                    System.out.println("5 - Listar pacientes e médicos");
+                    System.out.println("6 - Registrar pagamento de consulta");
                     System.out.println("0 - Sair");
                     System.out.print("Escolha uma opção: ");
 
@@ -127,17 +125,16 @@ public class Main {
                     switch (opcao) {
                         case "1" -> agendarConsulta(scanner, pacienteDAO, medicoDAO, consultaDAO);
                         case "2" -> listarConsultas(consultaDAO);
-                        case "3" -> cadastrarPaciente(scanner, pacienteDAO);
-                        case "4" -> listarPessoas(pacienteDAO, medicoDAO);
-                        case "5" -> registrarPagamento(scanner, consultaDAO, pagamentoDAO);
+                        case "3" -> removerConsulta(scanner, consultaDAO);
+                        case "4" -> cadastrarPaciente(scanner, pacienteDAO);
+                        case "5" -> listarPessoas(pacienteDAO, medicoDAO);
+                        case "6" -> registrarPagamento(scanner, consultaDAO, pagamentoDAO);
                         case "0" -> {
                             rodando = false;
                             System.out.println("Saindo... Até logo! Dr(a). " + medicoLogado.getNome());
                         }
                         default -> System.out.println("Opção inválida. Escolha uma das opções do menu.");
-                    }
-
-                } else if (usuarioLogado instanceof Paciente pacienteLogado) {
+                    }} else if (usuarioLogado instanceof Paciente pacienteLogado) {
                     System.out.println("1 - Agendar minha consulta");
                     System.out.println("2 - Listar consultas");
                     System.out.println("3 - Ver meu histórico médico");
@@ -216,7 +213,9 @@ public class Main {
         if (pacientes.isEmpty() || medicos.isEmpty()) {
             System.out.println("É necessário ter pelo menos 1 paciente e 1 médico cadastrados.");
             return;
-        }System.out.println("Pacientes disponíveis:");
+        }
+
+        System.out.println("Pacientes disponíveis:");
         for (Paciente p : pacientes) {
             System.out.printf("  ID %d - %s (CPF: %s)%n", p.getId(), p.getNome(), p.getCpf());
         }
@@ -236,9 +235,7 @@ public class Main {
         if (paciente == null || medico == null) {
             System.out.println("Paciente ou médico não encontrado.");
             return;
-        }
-
-        try {
+        }try {
             System.out.print("Data (AAAA-MM-DD, ex.: 2026-12-15): ");
             LocalDate data = LocalDate.parse(scanner.nextLine().trim());
 
@@ -315,6 +312,54 @@ public class Main {
         }
     }
 
+    private static void removerConsulta(Scanner scanner, ConsultaDAO consultaDAO) throws SQLException {
+        System.out.println("\n--- Remover Consulta ---");
+        List<Consulta> consultas = consultaDAO.listarTodas();
+        if (consultas.isEmpty()) {
+            System.out.println("Nenhuma consulta cadastrada.");
+            return;
+        }
+
+        for (Consulta c : consultas) {
+            System.out.printf(
+                "ID: %d | Paciente: %s | Médico: %s | Data: %s | Hora: %s | Status: %s%n",
+                c.getId(),
+                c.getPaciente().getNome(),
+                c.getMedico().getNome(),
+                c.getData(),
+                c.getHorario(),
+                c.getStatus()
+            );
+        }
+
+        System.out.print("Informe o ID da consulta para remover: ");
+        int idConsulta = Integer.parseInt(scanner.nextLine().trim());
+
+        Consulta existente = consultaDAO.buscarPorId(idConsulta);
+        if (existente == null) {
+            System.out.println("Consulta não encontrada.");
+            return;
+        }System.out.printf(
+            "Confirma remover a consulta ID %d (%s com %s em %s às %s)? (s/n): ",
+            existente.getId(),
+            existente.getPaciente().getNome(),
+            existente.getMedico().getNome(),
+            existente.getData(),
+            existente.getHorario()
+        );
+        String confirmacao = scanner.nextLine().trim();
+        if (!"s".equalsIgnoreCase(confirmacao)) {
+            System.out.println("Remoção cancelada.");
+            return;
+        }
+
+        if (consultaDAO.remover(idConsulta)) {
+            System.out.println("Consulta removida com sucesso!");
+        } else {
+            System.out.println("Não foi possível remover a consulta.");
+        }
+    }
+
     private static void listarPessoas(PacienteDAO pacienteDAO, MedicoDAO medicoDAO) throws SQLException {
         System.out.println("\n--- Pacientes ---");
         for (Paciente p : pacienteDAO.listarTodos()) {
@@ -327,7 +372,9 @@ public class Main {
             System.out.printf("ID: %d | Nome: %s | CRM: %s | Especialidade: %s%n",
                 m.getId(), m.getNome(), m.getCrm(), m.getEspecialidade());
         }
-    }private static void registrarPagamento(
+    }
+
+    private static void registrarPagamento(
         Scanner scanner,
         ConsultaDAO consultaDAO,
         PagamentoDAO pagamentoDAO
@@ -342,7 +389,27 @@ public class Main {
             return;
         }
 
-        System.out.print("Valor da consulta (ex.: 250.00): ");
+        Pagamento pagamentoExistente = pagamentoDAO.buscarPorConsultaId(consulta.getId());
+        if (pagamentoExistente != null) {
+            System.out.printf(
+                "Esta consulta já possui pagamento (ID %d | Valor: R$ %.2f | Status: %s).%n",
+                pagamentoExistente.getId(),
+                pagamentoExistente.getValor(),
+                pagamentoExistente.getStatus()
+            );
+            System.out.print("Deseja atualizar o valor e processar novamente? (s/n): ");
+            if (!"s".equalsIgnoreCase(scanner.nextLine().trim())) {
+                return;
+            }
+            System.out.print("Novo valor da consulta (ex.: 250.00): ");
+            double novoValor = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
+            Pagamento atualizado = new Pagamento(pagamentoExistente.getId(), novoValor);
+            atualizado.processarPagamento();
+            pagamentoDAO.atualizar(atualizado, consulta.getId());
+            System.out.printf("Pagamento atualizado!! ID: %d | Valor: R$ %.2f | Status: %s%n",
+                atualizado.getId(), atualizado.getValor(), atualizado.getStatus());
+            return;
+        }System.out.print("Valor da consulta (ex.: 250.00): ");
         double valor = Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
 
         Pagamento pagamento = new Pagamento(0, valor);
@@ -402,7 +469,11 @@ public class Main {
         }
     }
 
-    private static void removerPaciente(Scanner scanner, PacienteDAO pacienteDAO) throws SQLException {
+    private static void removerPaciente(
+        Scanner scanner,
+        PacienteDAO pacienteDAO,
+        ConsultaDAO consultaDAO
+    ) throws SQLException {
         System.out.println("\n--- Remover Paciente ---");
         List<Paciente> pacientes = pacienteDAO.listarTodos();
         if (pacientes.isEmpty()) {
@@ -421,23 +492,31 @@ public class Main {
         if (existente == null) {
             System.out.println("Paciente não encontrado.");
             return;
-        }
-
-        System.out.printf("Confirma remover o paciente '%s' (ID %d)? (s/n): ", existente.getNome(), existente.getId());
-        String confirmacao = scanner.nextLine().trim();
-        if (!"s".equalsIgnoreCase(confirmacao)) {
-            System.out.println("Remoção cancelada.");
-            return;
-        }
-
-        try {
-            if (pacienteDAO.remover(id)) {
-                System.out.println("Paciente removido com sucesso!");
-            } else {
-                System.out.println("Não foi possível remover o paciente.");
+        }List<Consulta> consultasVinculadas = consultaDAO.listarPorPaciente(id);
+        if (!consultasVinculadas.isEmpty()) {
+            System.out.printf(
+                "Atenção: o paciente '%s' possui %d consulta(s) vinculada(s).%n",
+                existente.getNome(),
+                consultasVinculadas.size()
+            );
+            System.out.print("Deseja remover o paciente E todas as consultas/pagamentos vinculados a ele? (s/n): ");
+            if (!"s".equalsIgnoreCase(scanner.nextLine().trim())) {
+                System.out.println("Remoção cancelada.");
+                return;
             }
-        } catch (SQLException e) {
-            System.out.println("Não é possível remover este paciente porque existem consultas vinculadas a ele.");
+            consultaDAO.removerPorPaciente(id);
+        } else {
+            System.out.printf("Confirma remover o paciente '%s' (ID %d)? (s/n): ", existente.getNome(), existente.getId());
+            if (!"s".equalsIgnoreCase(scanner.nextLine().trim())) {
+                System.out.println("Remoção cancelada.");
+                return;
+            }
+        }
+
+        if (pacienteDAO.remover(id)) {
+            System.out.println("Paciente removido com sucesso!");
+        } else {
+            System.out.println("Não foi possível remover o paciente.");
         }
     }
 
@@ -493,7 +572,11 @@ public class Main {
         } else {
             System.out.println("Não foi possível atualizar o médico.");
         }
-    }private static void removerMedico(Scanner scanner, MedicoDAO medicoDAO) throws SQLException {
+    }private static void removerMedico(
+        Scanner scanner,
+        MedicoDAO medicoDAO,
+        ConsultaDAO consultaDAO
+    ) throws SQLException {
         System.out.println("\n--- Remover Médico ---");
         List<Medico> medicos = medicoDAO.listarTodos();
         if (medicos.isEmpty()) {
@@ -514,21 +597,31 @@ public class Main {
             return;
         }
 
-        System.out.printf("Confirma remover o médico '%s' (ID %d)? (s/n): ", existente.getNome(), existente.getId());
-        String confirmacao = scanner.nextLine().trim();
-        if (!"s".equalsIgnoreCase(confirmacao)) {
-            System.out.println("Remoção cancelada.");
-            return;
+        List<Consulta> consultasVinculadas = consultaDAO.listarPorMedico(id);
+        if (!consultasVinculadas.isEmpty()) {
+            System.out.printf(
+                "Atenção: o médico '%s' possui %d consulta(s) vinculada(s).%n",
+                existente.getNome(),
+                consultasVinculadas.size()
+            );
+            System.out.print("Deseja remover o médico E todas as consultas/pagamentos vinculados a ele? (s/n): ");
+            if (!"s".equalsIgnoreCase(scanner.nextLine().trim())) {
+                System.out.println("Remoção cancelada.");
+                return;
+            }
+            consultaDAO.removerPorMedico(id);
+        } else {
+            System.out.printf("Confirma remover o médico '%s' (ID %d)? (s/n): ", existente.getNome(), existente.getId());
+            if (!"s".equalsIgnoreCase(scanner.nextLine().trim())) {
+                System.out.println("Remoção cancelada.");
+                return;
+            }
         }
 
-        try {
-            if (medicoDAO.remover(id)) {
-                System.out.println("Médico removido com sucesso!");
-            } else {
-                System.out.println("Não foi possível remover o médico.");
-            }
-        } catch (SQLException e) {
-            System.out.println("Não é possível remover este médico porque existem consultas vinculadas a ele.");
+        if (medicoDAO.remover(id)) {
+            System.out.println("Médico removido com sucesso!");
+        } else {
+            System.out.println("Não foi possível remover o médico.");
         }
     }
 }
