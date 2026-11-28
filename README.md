@@ -9,7 +9,7 @@
 
 ---
 
-### Via IDE (VS Code, IntelliJ IDEA, ou Eclipse)
+### Via IDE (VS Code, IntelliJ IDEA ou Eclipse)
 
 1. Abra a pasta raiz do projeto — a que contém o arquivo `pom.xml` — na sua IDE.
    - *No **VS Code**, utilize a extensão **Extension Pack for Java**.*
