@@ -3,8 +3,9 @@
 ### Pré-requisitos
 - **Java Development Kit (JDK) 21** ou superior
 - **Apache Maven** *(necessário apenas para execução via terminal; IDEs já trazem suporte embutido)*
+- **SQLite** instalado (opcional)
 
-> Não é necessário instalar o SQLite separadamente — o driver `sqlite-jdbc` já está configurado no `pom.xml` e cria/inicializa o banco automaticamente.
+> Caso deseje, não é necessário instalar o SQLite separadamente — o driver `sqlite-jdbc` já está configurado no `pom.xml` e cria/inicializa o banco automaticamente.
 
 ---
 
