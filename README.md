@@ -1,35 +1,38 @@
 ## Como Compilar e Executar
 
 ### Pré-requisitos
-- **Java Development Kit (JDK)** instalado e configurado no PATH
-- **SQLite** instalado
+- **Java Development Kit (JDK) 21** ou superior
+- **Apache Maven** *(necessário apenas para execução via terminal; IDEs já trazem suporte embutido)*
 
-### Via Terminal
+> Não é necessário instalar o SQLite separadamente — o driver `sqlite-jdbc` já está configurado no `pom.xml` e cria/inicializa o banco automaticamente.
 
-Abra o terminal na pasta raiz do projeto (`Consultorio-main`) e execute:
+---
 
-1. **Compilar o código:**
+### Opção 1: Via IDE (IntelliJ IDEA, Eclipse ou VS Code)
 
+1. Abra a pasta raiz do projeto (`Consultorio-main`) como um **Projeto Maven** (usando o arquivo `pom.xml`).
+2. Aguarde a IDE baixar a dependência do SQLite automaticamente.
+3. Abra o arquivo `src/main/java/br/edu/consultorio/Main.java`.
+4. Execute o método `main` (botão **Run**).
+
+---
+
+### Opção 2: Via Terminal (Maven)
+
+Abra o terminal na pasta raiz do projeto (onde está o `pom.xml`) e execute:
+
+1. **Compilar o projeto e baixar as dependências:**
 ```bash
-javac -d out -sourcepath src/main/java src/main/java/br/edu/consultorio/Main.java
+mvn clean compile
 ```
 
 2. **Executar o `Main.java`:**
-
-* **Windows (PowerShell ou CMD):**
 ```bash
-java -cp "out;src/main/resources" br.edu.consultorio.Main
+mvn -q exec:java "-Dexec.mainClass=br.edu.consultorio.Main"
 ```
 
-* **Linux / macOS:**
-```bash
-java -cp "out:src/main/resources" br.edu.consultorio.Main
-```
+---
 
-### Via IDE (IntelliJ IDEA, Eclipse ou VS Code)
+### Banco de Dados
 
-1. Abra a pasta raiz do projeto na sua IDE.
-2. Navegue até `src/main/java/br/edu/consultorio/Main.java`.
-3. Execute o método `main` (botão **Run**).
-
-> **Observação:** execute sempre a partir da pasta raiz do projeto para que o programa localize corretamente o banco de dados `consultorio.db`.
+Ao executar a aplicação a partir da pasta raiz do projeto, o arquivo `consultorio.db` é aberto (ou criado automaticamente) usando a estrutura definida em `src/main/resources/schema.sql`.
