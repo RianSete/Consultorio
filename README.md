@@ -17,8 +17,8 @@ mvn -version
 ### 1. Obter o código-fonte
 
 ```bash
-git clone [https://github.com/](https://github.com/)<seu-usuario>/<nome-do-repositorio>.git
-cd <nome-do-repositorio>
+git clone https://github.com/RianSete/Consultorio.git
+cd Consultorio
 ```
 
 *(Caso tenha baixado o `.zip`, extraia-o e navegue até a pasta raiz onde está o arquivo `pom.xml`.)*
