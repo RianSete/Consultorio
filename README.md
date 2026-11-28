@@ -12,8 +12,8 @@
 ### Via IDE (VS Code, IntelliJ IDEA, ou Eclipse)
 
 1. Abra a pasta raiz do projeto — a que contém o arquivo `pom.xml` — na sua IDE.
-   - *No **Eclipse**, use **File → Import → Maven → Existing Maven Projects**.*
    - *No **VS Code**, utilize a extensão **Extension Pack for Java**.*
+   - *No **Eclipse**, use **File → Import → Maven → Existing Maven Projects**.*
 2. Aguarde a IDE carregar o `pom.xml` e baixar automaticamente a dependência do SQLite.
 3. Navegue até `src/main/java/br/edu/consultorio/Main.java`.
 4. Execute o método `main` (botão **Run**).
