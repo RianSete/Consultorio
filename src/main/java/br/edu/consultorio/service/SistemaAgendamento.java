@@ -3,6 +3,7 @@ package br.edu.consultorio.service;
 import br.edu.consultorio.dao.ConsultaDAO;
 import br.edu.consultorio.dao.MedicoDAO;
 import br.edu.consultorio.dao.PacienteDAO;
+import br.edu.consultorio.model.Admin;
 import br.edu.consultorio.model.Consulta;
 import br.edu.consultorio.model.Medico;
 import br.edu.consultorio.model.Paciente;
@@ -37,12 +38,17 @@ public class SistemaAgendamento {
             return null;
         }
 
-        Paciente paciente = pacienteDAO.buscarPorCpf(cpf);
+        String cpfNormalizado = cpf.trim();
+        if ("admin".equalsIgnoreCase(cpfNormalizado) && "admin".equals(senha)) {
+            return new Admin(0, "Administrador", "admin", "", "admin");
+        }
+
+        Paciente paciente = pacienteDAO.buscarPorCpf(cpfNormalizado);
         if (paciente != null && senha.equals(paciente.getSenha())) {
             return paciente;
         }
 
-        Medico medico = medicoDAO.buscarPorCpf(cpf);
+        Medico medico = medicoDAO.buscarPorCpf(cpfNormalizado);
         if (medico != null && senha.equals(medico.getSenha())) {
             return medico;
         }
