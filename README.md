@@ -1,4 +1,4 @@
-# Sistema para Agendamento de Consulta
+# Sistema para Gerenciamento de Consultório
 ## Como Compilar e Executar
 
 ### Pré-requisitos
